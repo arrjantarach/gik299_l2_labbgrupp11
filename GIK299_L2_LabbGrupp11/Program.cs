@@ -12,10 +12,19 @@ class Program
             16.8, 19.3, 21.5, 18.2, 15.7, 13.4, 17.9,
             20.6, 22.3, 18.7
         };
-        TemperatureAnalyzer temperature = new TemperatureAnalyzer(mayTemperatureData);
+        TemperatureAnalyzer temperature = new TemperatureAnalyzer(mayTemperatureData, "Maj");
 
+        temperature.GetTemperatureDate(temperature.TemperatureData.Length);
+        //temperature.GetTemperaturesOverX(15);
+        //temperature.GetSortedTemperatures();
+        //Console.WriteLine($"Mediantemperaturen för {temperature.DataName} är: {temperature.GetMedianTemperature()}");
+        //temperature.GetLowestTemperature();
+        //temperature.GetHighestTemperature();
         //temperature.ListAllTemperatures();
+        //Console.WriteLine($"Medeltemperatur: {temperature.GetAverageTemperature().ToString("F2")}");
 
-        Console.WriteLine($"Medeltemperatur: {temperature.GetAverageTemperature().ToString("F2")}");
+
+
+      
     }
 }
