@@ -14,7 +14,8 @@ class Program
         };
         TemperatureAnalyzer temperature = new TemperatureAnalyzer(mayTemperatureData, "Maj");
 
-        temperature.GetTemperatureDate(temperature.TemperatureData.Length);
+
+        //temperature.GetTemperatureDate(temperature.TemperatureData.Length);
         //temperature.GetTemperaturesOverX(15);
         //temperature.GetSortedTemperatures();
         //Console.WriteLine($"Mediantemperaturen för {temperature.DataName} är: {temperature.GetMedianTemperature()}");

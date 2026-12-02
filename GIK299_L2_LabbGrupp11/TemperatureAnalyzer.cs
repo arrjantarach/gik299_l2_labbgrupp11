@@ -143,13 +143,14 @@ namespace GIK299_L2_LabbGrupp11
                 Console.WriteLine($"Temperaturen för dagen {dateIndex+1} är {TemperatureData[dateIndex]}");
 
                 }
-
             }
             else
             {
                 Console.WriteLine("Du har skrivit en dag utanför spannet.");
             }
         }
+
+        //Metod för att få fram den vanligaste temperaturen.
     }
 
 }
