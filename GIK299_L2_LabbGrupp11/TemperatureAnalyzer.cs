@@ -23,7 +23,7 @@ namespace GIK299_L2_LabbGrupp11
             int i = 0;
             foreach (double temperatureValue in TemperatureData)
             {
-                Console.WriteLine($"Dag {i + 1}: {temperatureValue}");
+                Console.WriteLine($"Dag {i + 1}: {temperatureValue:F0}");
                 i++;
 
             }
@@ -40,37 +40,89 @@ namespace GIK299_L2_LabbGrupp11
             return allTemperatures / TemperatureData.Length;
         }
         //Metod för högsta temperatur.
-        public void GetHighestTemperature()
+        public void ListHighestTemperature()
         {
             double highestTemperature = 0;
-            int day = 0;
+
+            List<int> days = new List<int>();
 
             for (int i = 0; i < TemperatureData.Length; i++)
             {
-                if (TemperatureData[i] > highestTemperature)
+                if (TemperatureData[i] >= highestTemperature)
                 {
                     highestTemperature = TemperatureData[i];
-                    day = i;
                 }
             }
-            Console.WriteLine($"Den högsta temperaturen var dag: {day + 1} med temperaturen {highestTemperature:F1} grader.");
-        }
-
-        //Metod för lägsta temperatur.
-        public void GetLowestTemperature()
-        {
-            double lowestTemperature = 100;
-            int day = 0;
 
             for (int i = 0; i < TemperatureData.Length; i++)
             {
-                if (TemperatureData[i] < lowestTemperature)
+                if (TemperatureData[i] >= highestTemperature)
                 {
-                    lowestTemperature = TemperatureData[i];
-                    day = i;
+
+                    days.Add(i);
                 }
             }
-            Console.WriteLine($"Den lägsta temperaturen vad dag: {day + 1} med temperaturen: {lowestTemperature:F1} grader");
+
+            string daysText = "";
+            for (int i = 0; i < days.Count; i++)
+            {
+                if (i == days.Count -1)
+                {
+                daysText += $"{days[i] +1 }";
+                }
+                else
+                {
+                    daysText += $"{days[i] + 1}, ";
+                }
+            }
+            
+
+                Console.WriteLine($"Den högsta temperaturen var dag: {daysText} med temperaturen {highestTemperature:F0} grader.");
+        }
+
+
+
+        //Metod för lägsta temperatur.
+        public void ListLowestTemperature()
+        {
+            double lowestTemperature = 100;
+
+            List<int> days = new List<int>();
+
+            for (int i = 0; i < TemperatureData.Length; i++)
+            {
+                if (TemperatureData[i] <= lowestTemperature)
+                {
+                    lowestTemperature = TemperatureData[i];
+
+                }
+            }
+
+            for (int i = 0; i < TemperatureData.Length; i++)
+            {
+                if (TemperatureData[i] <= lowestTemperature)
+                {
+
+                    days.Add(i);
+                }
+
+            }
+
+
+            string daysText = "";
+            for (int i = 0; i < days.Count; i++)
+            {
+                if (i == days.Count -1)
+                {
+                    daysText += $"{days[i] + 1}";
+                }
+                else
+                {
+                    daysText += $"{days[i] + 1}, ";
+                }
+            }
+
+            Console.WriteLine($"Den lägsta temperaturen vad dag: {daysText} med temperaturen: {lowestTemperature:F0} grader");
         }
 
         //Metod för att få fram medianen.
@@ -104,43 +156,43 @@ namespace GIK299_L2_LabbGrupp11
         }
 
         //Metod för att sortera temperaturerna.
-        public void GetSortedTemperatures()
+        public void ListSortedTemperatures()
         {
             double[] sortedTemperatures = TemperatureData;
             Array.Sort(sortedTemperatures);
 
             foreach (double temperature in sortedTemperatures)
             {
-                Console.WriteLine($"{temperature} grader.");
+                Console.WriteLine($"{temperature:F0} grader.");
             }
         }
 
         //Metod för dagar där temperaturen är över x
-        public void GetTemperaturesOverX(double threshold)
+        public void ListTemperaturesOverX(double threshold)
         {
             for (int i = 0; i < TemperatureData.Length; i++)
             {
                 if (TemperatureData[i] > threshold)
                 {
-                    Console.WriteLine($"Dag {i + 1}. Temperatur: {TemperatureData[i]}");
+                    Console.WriteLine($"Dag {i + 1}. Temperatur: {TemperatureData[i]:F0}");
                 }
             }
         }
 
         //Metod för att ge dag och temperatur
-        public void GetTemperatureDate(int dateIndex)
+        public void ListTemperatureDate(int dateIndex)
         {
             if (dateIndex >= 1 && dateIndex <= TemperatureData.Length)
             {
                 if (dateIndex != 1)
                 {
-                    Console.WriteLine($"Temperaturen för dagen {dateIndex -1} är {TemperatureData[dateIndex - 2]}");
+                    Console.WriteLine($"Temperaturen för dagen {dateIndex - 1} är {TemperatureData[dateIndex - 2]:F0}");
                 }
-                Console.WriteLine($"Temperaturen för dagen {dateIndex} är {TemperatureData[dateIndex-1]}");
-                
+                Console.WriteLine($"Temperaturen för dagen {dateIndex} är {TemperatureData[dateIndex - 1]:F0}");
+
                 if (dateIndex < TemperatureData.Length)
                 {
-                Console.WriteLine($"Temperaturen för dagen {dateIndex+1} är {TemperatureData[dateIndex]}");
+                    Console.WriteLine($"Temperaturen för dagen {dateIndex + 1} är {TemperatureData[dateIndex]:F0}");
 
                 }
             }
@@ -151,6 +203,30 @@ namespace GIK299_L2_LabbGrupp11
         }
 
         //Metod för att få fram den vanligaste temperaturen.
+        public (double? Temperature, int Count) GetMostFrequentTemperature()
+        {
+            double? mostFrequentTemperature = null;
+            int highestCount = 1;
+
+            foreach (double currentTemperature in TemperatureData)
+            {
+                int count = 0;
+
+                foreach (double temperature in TemperatureData)
+                {
+                    if (temperature == currentTemperature)
+                    {
+                        count++;
+                    }
+                }
+                if (count > highestCount)
+                {
+                    highestCount = count;
+                    mostFrequentTemperature = currentTemperature;
+                }
+            }
+            return (mostFrequentTemperature, highestCount);
+        }
     }
 
 }
