@@ -158,7 +158,7 @@ namespace GIK299_L2_LabbGrupp11
         //Metod för att sortera temperaturerna.
         public void ListSortedTemperatures()
         {
-            double[] sortedTemperatures = TemperatureData;
+            double[] sortedTemperatures = (double[])TemperatureData.Clone();
             Array.Sort(sortedTemperatures);
 
             foreach (double temperature in sortedTemperatures)
