@@ -207,7 +207,7 @@ namespace GIK299_L2_LabbGrupp11
         }
 
         //Metod för att få fram den vanligaste temperaturen.
-        public (List<double> Temperatures, int Count) GetMostFrequentTemperature()
+        public (List<double> Temperatures, int Frequency) GetMostFrequentTemperature()
         {
             int highestCount = 1;
             List<double> listOfTemperatures = new List<double>();
@@ -252,7 +252,7 @@ namespace GIK299_L2_LabbGrupp11
             
             return (listOfTemperatures, highestCount);
         }
-        #endregion
+       
     }
 
 }

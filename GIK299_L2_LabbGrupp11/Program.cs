@@ -6,15 +6,15 @@ class Program
     {
         double[] mayTemperatureData =
         {
-            12.4, 9.7, 14.2, 11.6, 8.3, 10.1, 13.8, // Dublett: 14,2. Triplett 17,4
+            /*12.4, 9.7, 14.2, 11.6, 8.3, 10.1, 13.8, // Dublett: 14,2. Triplett 17,4
             15.6, 17.4, 10.4, 14.7, 17.4, 16.5, 13.1, //Dublett: högsta temperatur: 22,3
             11.8, 15.3, 18.6, 20.1, 17.4, 14.2, 12.6,
             16.8, 19.3, 21.5, 18.2, 15.7, 22.3, 17.9,
-<<<<<<< HEAD
-            20.6, 22.3, 8.3, 20, 20, 10, 10, 10, 20, 20, 10
-=======
-            20.6, 22.3, 8.3, 20, 20, 10, 10, 10, 20,
->>>>>>> 976b7176f57f842f5a1f7378478176b6660c10d9
+            20.6, 22.3, 8.3, 20, 20, 10, 10, 10, 20,*/
+            1, 3, 4
+
+           
+
         };
         TemperatureAnalyzer temperature = new TemperatureAnalyzer(mayTemperatureData, "Maj");
      
@@ -94,7 +94,7 @@ class Program
 
                     case 9:
                         var result = temperature.GetMostFrequentTemperature();
-                        if (result.Temperatures.Count > 0)
+                        if (result.Frequency > 1)
                         {
                             string temperatureText = "";
 
@@ -109,7 +109,11 @@ class Program
                                     temperatureText += $"{result.Temperatures[i]:F0}, ";
                                 }
                             }
-                            Console.WriteLine($"Den mest förekommande temperaturen var {temperatureText} den förekommer: {result.Count} gånger.");
+                            Console.WriteLine($"Den mest förekommande temperaturen var {temperatureText} den förekommer: {result.Frequency} gånger.");
+                        }
+                        else if (result.Frequency <= 1)
+                        {
+                            Console.WriteLine("Ingen temperatur förekom mer än en gång.");
                         }
                         break;
 
