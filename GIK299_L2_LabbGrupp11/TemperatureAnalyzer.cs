@@ -160,16 +160,6 @@ namespace GIK299_L2_LabbGrupp11
         //Metod för att sortera temperaturerna.
         public void ListSortedTemperatures()
         {
-            //Klonar och sorterar till en ny array. Använder Clone för att inte påverka den existerande arrayen.
-            /*double[] sortedTemperatures = (double[])TemperatureData.Clone();
-            Array.Sort(sortedTemperatures);
-            Console.WriteLine($"Här kommer temperaturen i {DataName} sorterad, från lägst till högst.");
-
-            foreach (double temperature in sortedTemperatures)
-            {
-                Console.WriteLine($"{temperature:F0}°.");
-            }*/
-
             Dictionary<int, double> sortedTemperature = new Dictionary<int, double>();
 
             for (int i = 0; i < TemperatureData.Length; i++)
@@ -192,8 +182,6 @@ namespace GIK299_L2_LabbGrupp11
             {
                 Console.WriteLine($"Dag {day + 1} - temperatur {sortedTemperature[day]}°");
             }
-
-
         }
 
         //Metod för att lista dagar där temperaturen är högre än användarens val.
