@@ -45,7 +45,7 @@ namespace GIK299_L2_LabbGrupp11
             double highestTemperature = 0;
 
             List<int> days = new List<int>();
-
+            
             for (int i = 0; i < TemperatureData.Length; i++)
             {
                 if (TemperatureData[i] >= highestTemperature)
@@ -58,7 +58,6 @@ namespace GIK299_L2_LabbGrupp11
             {
                 if (TemperatureData[i] >= highestTemperature)
                 {
-
                     days.Add(i);
                 }
             }
@@ -203,11 +202,12 @@ namespace GIK299_L2_LabbGrupp11
         }
 
         //Metod för att få fram den vanligaste temperaturen.
-        public (double? Temperature, int Count) GetMostFrequentTemperature()
+        public (List<double> Temperatures, int Count) GetMostFrequentTemperature()
         {
-            double? mostFrequentTemperature = null;
             int highestCount = 1;
-
+            List<double> listOfTemperatures = new List<double>();
+            
+            //Loop för att få mest förekomande temperatur.
             foreach (double currentTemperature in TemperatureData)
             {
                 int count = 0;
@@ -222,10 +222,30 @@ namespace GIK299_L2_LabbGrupp11
                 if (count > highestCount)
                 {
                     highestCount = count;
-                    mostFrequentTemperature = currentTemperature;
                 }
             }
-            return (mostFrequentTemperature, highestCount);
+            
+            //Loop för att checka alla mest förekommande tempratureer emot highest count.
+            foreach (double currentTemperature in TemperatureData)
+            {
+                int count = 0;
+
+                foreach (double temperature in TemperatureData)
+                {
+                    if (temperature == currentTemperature)
+                    {
+                        count++;
+                    }
+                    
+                    if (count >= highestCount && listOfTemperatures.Contains(currentTemperature) == false)
+                    {
+                        count = 0;
+                        listOfTemperatures.Add(currentTemperature);
+                    }
+                }
+            }
+            
+            return (listOfTemperatures, highestCount);
         }
     }
 

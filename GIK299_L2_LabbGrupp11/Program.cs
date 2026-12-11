@@ -10,7 +10,7 @@ class Program
             15.6, 17.4, 10.4, 14.7, 17.4, 16.5, 13.1, //Dublett: högsta temperatur: 22,3
             11.8, 15.3, 18.6, 20.1, 17.4, 14.2, 12.6,
             16.8, 19.3, 21.5, 18.2, 15.7, 22.3, 17.9,
-            20.6, 22.3, 8.3, 20, 20, 10, 10, 10, 20
+            20.6, 22.3, 8.3, 20, 20, 10, 10, 10, 20,
         };
         TemperatureAnalyzer temperature = new TemperatureAnalyzer(mayTemperatureData, "Maj");
      
@@ -90,9 +90,22 @@ class Program
 
                     case 9:
                         var result = temperature.GetMostFrequentTemperature();
-                        if (result.Temperature.HasValue)
+                        if (result.Temperatures.Count > 0)
                         {
-                            Console.WriteLine($"Den mest förekommande temperaturen var {Convert.ToInt32(result.Temperature)}, den förekommer: {result.Count} gånger.");
+                            string temperatureText = "";
+
+                            for (int i = 0; i < result.Temperatures.Count; i++)
+                            {
+                                if (i == result.Temperatures.Count -1)
+                                {
+                                    temperatureText += $"{result.Temperatures[i]:F0}";
+                                }
+                                else
+                                {
+                                    temperatureText += $"{result.Temperatures[i]:F0}, ";
+                                }
+                            }
+                            Console.WriteLine($"Den mest förekommande temperaturen var {temperatureText} den förekommer: {result.Count} gånger.");
                         }
                         break;
 
