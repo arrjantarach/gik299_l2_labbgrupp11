@@ -71,9 +71,9 @@ namespace GIK299_L2_LabbGrupp11
             string daysText = "";
             for (int i = 0; i < daysWithHighestTemperature.Count; i++)
             {
-                if (i == daysWithHighestTemperature.Count -1)
+                if (i == daysWithHighestTemperature.Count - 1)
                 {
-                    daysText += $"{daysWithHighestTemperature[i] +1 }";
+                    daysText += $"{daysWithHighestTemperature[i] + 1}";
                 }
                 else
                 {
@@ -113,7 +113,7 @@ namespace GIK299_L2_LabbGrupp11
             string daysText = "";
             for (int i = 0; i < daysWithLowestTemperature.Count; i++)
             {
-                if (i == daysWithLowestTemperature.Count -1)
+                if (i == daysWithLowestTemperature.Count - 1)
                 {
                     daysText += $"{daysWithLowestTemperature[i] + 1}";
                 }
@@ -129,7 +129,7 @@ namespace GIK299_L2_LabbGrupp11
         //Metod för att få fram medianen.
         public double GetMedianTemperature()
         {
-            //Klonar och sorterar en ny array.
+            //Klonar och sorterar en ny array. Använder Clone för att inte påverka den existerande arrayen.
             double[] sortedTemperatures = (double[])TemperatureData.Clone();
             Array.Sort(sortedTemperatures);
 
@@ -160,15 +160,40 @@ namespace GIK299_L2_LabbGrupp11
         //Metod för att sortera temperaturerna.
         public void ListSortedTemperatures()
         {
-            //Klonar och sorterar till en ny array.
-            double[] sortedTemperatures = (double[])TemperatureData.Clone();
+            //Klonar och sorterar till en ny array. Använder Clone för att inte påverka den existerande arrayen.
+            /*double[] sortedTemperatures = (double[])TemperatureData.Clone();
             Array.Sort(sortedTemperatures);
+            Console.WriteLine($"Här kommer temperaturen i {DataName} sorterad, från lägst till högst.");
 
             foreach (double temperature in sortedTemperatures)
             {
-                Console.WriteLine($"Här kommer temperaturen i {DataName} sorterad, från lägst till högst.");
                 Console.WriteLine($"{temperature:F0}°.");
+            }*/
+
+            Dictionary<int, double> sortedTemperature = new Dictionary<int, double>();
+
+            for (int i = 0; i < TemperatureData.Length; i++)
+            {
+                sortedTemperature.Add(i, TemperatureData[i]);
             }
+
+            int[] days = new int[sortedTemperature.Count];
+            double[] temperatures = new double[sortedTemperature.Count];
+
+            for (int i = 0; i < days.Length; i++)
+            {
+                days[i] = i;
+                temperatures[i] = sortedTemperature[i];
+            }
+
+            Array.Sort(temperatures, days);
+
+            foreach (int day in days)
+            {
+                Console.WriteLine($"Dag {day + 1} - temperatur {sortedTemperature[day]}°");
+            }
+
+
         }
 
         //Metod för att lista dagar där temperaturen är högre än användarens val.
@@ -194,13 +219,20 @@ namespace GIK299_L2_LabbGrupp11
                 {
                     Console.WriteLine($"Temperaturen för dagen {dateIndex - 1} är {TemperatureData[dateIndex - 2]:F0}°.");
                 }
+                else
+                {
+                    Console.WriteLine($"Det finns ingen dag innan {dateIndex}.");
+                }
                 Console.WriteLine($"Temperaturen för dagen {dateIndex} är {TemperatureData[dateIndex - 1]:F0}°.");
 
                 //Om användaren skriver in den sista dagen i månaden, så ska inte dagen efter skrivas ut.
                 if (dateIndex < TemperatureData.Length)
                 {
                     Console.WriteLine($"Temperaturen för dagen {dateIndex + 1} är {TemperatureData[dateIndex]:F0}°.");
-
+                }
+                else
+                {
+                    Console.WriteLine($"Det finns ingen dag efter {dateIndex}.");
                 }
             }
             else
@@ -214,7 +246,7 @@ namespace GIK299_L2_LabbGrupp11
         {
             int highestCount = 1;
             List<double> listOfTemperatures = new List<double>();
-            
+
             //Loop för att få mest förekomande temperatur.
             foreach (double currentTemperature in TemperatureData)
             {
@@ -232,7 +264,7 @@ namespace GIK299_L2_LabbGrupp11
                     highestCount = count;
                 }
             }
-            
+
             //Loop för att checka alla mest förekommande temperaturer emot highest count.
             foreach (double currentTemperature in TemperatureData)
             {
@@ -244,7 +276,7 @@ namespace GIK299_L2_LabbGrupp11
                     {
                         count++;
                     }
-                    
+
                     if (count >= highestCount && listOfTemperatures.Contains(currentTemperature) == false)
                     {
                         count = 0;
@@ -252,10 +284,10 @@ namespace GIK299_L2_LabbGrupp11
                     }
                 }
             }
-            
+
             return (listOfTemperatures, highestCount);
         }
-       
+
     }
 
 }

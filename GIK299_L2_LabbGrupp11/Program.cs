@@ -44,7 +44,7 @@ class Program
             }
             else if (input == "8")
             {
-                while (!Int32.TryParse(inputArg1, out int inputArg1Int) || inputArg1Int <= 0 || inputArg1Int >= temperature.TemperatureData.Length)
+                while (!Int32.TryParse(inputArg1, out int inputArg1Int) || inputArg1Int <= 0 || inputArg1Int > temperature.TemperatureData.Length)
                 {
                     Console.WriteLine("Skriv in en dag du vill veta temperaturen på.");
                     inputArg1 = Console.ReadLine();
