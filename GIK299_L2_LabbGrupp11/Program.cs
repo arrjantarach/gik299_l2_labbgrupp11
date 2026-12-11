@@ -10,7 +10,7 @@ class Program
             15.6, 17.4, 10.4, 14.7, 17.4, 16.5, 13.1, //Dublett: högsta temperatur: 22,3
             11.8, 15.3, 18.6, 20.1, 17.4, 14.2, 12.6,
             16.8, 19.3, 21.5, 18.2, 15.7, 22.3, 17.9,
-            20.6, 22.3, 8.3, 20, 20, 10, 10, 10, 20
+            20.6, 22.3, 8.3, 20, 20, 10, 10, 10, 20, 20, 10
         };
         TemperatureAnalyzer temperature = new TemperatureAnalyzer(mayTemperatureData, "Maj");
      

@@ -15,9 +15,10 @@ namespace GIK299_L2_LabbGrupp11
             DataName = dataName;
         }
 
-        //Metoder
 
-        //Metod för lista för alla temperaturer.
+        #region Metoder
+
+        //Metod för att lista alla temperaturer.
         public void ListAllTemperatures()
         {
             int i = 0;
@@ -28,7 +29,7 @@ namespace GIK299_L2_LabbGrupp11
 
             }
         }
-        //Metod för medeltemperaturen.
+        //Metod för att få fram medeltemperaturen.
         public double GetAverageTemperature()
         {
             double allTemperatures = 0;
@@ -39,13 +40,15 @@ namespace GIK299_L2_LabbGrupp11
 
             return allTemperatures / TemperatureData.Length;
         }
-        //Metod för högsta temperatur.
+
+        //Metod för att få fram den högsta temperaturen.
         public void ListHighestTemperature()
         {
             double highestTemperature = 0;
 
             List<int> days = new List<int>();
 
+            //Ta reda på högsta temperatur.
             for (int i = 0; i < TemperatureData.Length; i++)
             {
                 if (TemperatureData[i] >= highestTemperature)
@@ -68,7 +71,7 @@ namespace GIK299_L2_LabbGrupp11
             {
                 if (i == days.Count -1)
                 {
-                daysText += $"{days[i] +1 }";
+                    daysText += $"{days[i] +1 }";
                 }
                 else
                 {
@@ -227,6 +230,7 @@ namespace GIK299_L2_LabbGrupp11
             }
             return (mostFrequentTemperature, highestCount);
         }
+        #endregion
     }
 
 }
