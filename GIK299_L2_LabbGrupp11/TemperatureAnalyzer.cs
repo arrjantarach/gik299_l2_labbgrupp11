@@ -197,12 +197,12 @@ namespace GIK299_L2_LabbGrupp11
             }
         }
 
-        //Metod för att ge dag och temperatur
+        //Metod för att ge vald dag och temperatur
         public void ListTemperatureDate(int dateIndex)
         {
             if (dateIndex >= 1 && dateIndex <= TemperatureData.Length)
             {
-                //Om användaren skriver in den förstad dagen i månaden, så ska inte dagen innan skrivas ut.
+                //Om användaren skriver in den första dagen i månaden, så ska inte dagen innan skrivas ut.
                 if (dateIndex != 1)
                 {
                     Console.WriteLine($"Temperaturen för dagen {dateIndex - 1} är {TemperatureData[dateIndex - 2]:F0}°.");

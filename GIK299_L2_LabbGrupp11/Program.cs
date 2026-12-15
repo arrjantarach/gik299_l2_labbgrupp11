@@ -130,7 +130,7 @@ class Program
                 Console.WriteLine("Var snäll skriv in ett giltigt värde.");
             }
             Console.WriteLine();
-            Console.WriteLine("------------------------------------------------");
+            Console.WriteLine("------------------------------------------------");      
             Console.WriteLine();
         }
     }
